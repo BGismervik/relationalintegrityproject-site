@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emergent adaptive behavior in agent teams | Relational Integrity</title>
+<meta name="claude:search" content="Research paper page on the Relational Integrity site: teams of AI agents run a simulated food pantry through a month of crises, extending Anthropic's rule-proliferation experiment. Long-form report with charts of returned boxes, late slips, handbook changes and a crisis timeline.">
+<meta name="description" content="Teams of AI agents ran a simulated food pantry through a month of crises. In an environment built on Relational Integrity, agents retired checks once their problems were solved.">
+<link rel="icon" href="../../img/ri_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+:root{--c1:#2a6fd6;--c2:#e2691f;--mut:#b9bcc1;--bad:#c0392b;--good:#1a8a5e;--warn:#e0a100;--pan:#f5f4f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c1:#5b93e0;--c2:#f08a4b;--mut:#5a5f66;--bad:#ef6a5a;--good:#3cc08a;--pan:rgba(255,255,255,.04)}}
+:root[data-theme="dark"]{--c1:#5b93e0;--c2:#f08a4b;--mut:#5a5f66;--bad:#ef6a5a;--good:#3cc08a;--pan:rgba(255,255,255,.04)}
+.ahead{margin:0 4%;padding:28px 0 8px;max-width:920px}
+.ahead h1{font-size:clamp(32px,4.6vw,54px);max-width:22ch}
+.ahead .sub{font:400 clamp(18px,2vw,22px)/1.35 var(--text);color:var(--mute);margin:0 0 18px;max-width:52ch}
+.ahead .by{font-size:15px;color:var(--mute);margin:0}
+.ahead .by b{color:var(--fg);font-weight:600}
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:28px 4% 0}
+.toc div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:9px 0}
+.toc div::-webkit-scrollbar{display:none}
+.toc a{flex:none;font:600 13.5px/1 var(--text);color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.toc a:hover{color:var(--fg);background:var(--win)}
+.toc a.on{background:var(--fg);color:var(--bg)}
+html{scroll-padding-top:64px}
+article{margin:40px 4% 0;max-width:760px}
+article h2{font-size:clamp(24px,2.6vw,30px);margin:64px 0 14px;padding-top:4px}
+article h2:first-child{margin-top:0}
+article h3{font-size:20px;margin:40px 0 10px}
+article p,article li{font-size:17.5px;line-height:1.62}
+article p{margin:0 0 16px}
+article ul,article ol{padding-left:22px;margin:0 0 18px}
+article li{margin:0 0 6px}
+article a{text-decoration-thickness:1px;text-underline-offset:3px}
+article strong{font-weight:700}
+article table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;margin:6px 0 24px}
+article th,article td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+article td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.fig{margin:26px -2% 30px;max-width:none}
+
+.fw{overflow-x:auto;border-radius:14px}
+.fw svg{display:block;width:100%;min-width:600px;height:auto}
+.fw text{font-family:var(--text)}
+.t1{fill:var(--fg)}.t2{fill:var(--mute)}.ax{stroke:var(--faint)}.gr{stroke:var(--line)}
+.f1{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--pan);border-radius:14px;padding:22px 24px 20px}
+.f1 h4{font:600 20px var(--text);margin:0 0 14px;grid-column:1/-1}
+.f1 h5{font:600 15px var(--text);margin:0 0 12px}
+.f1 .bx{border:1.25px solid var(--faint);border-radius:8px;padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.35}
+.f1 .bx b{display:block;font-weight:600;margin-bottom:2px}
+.f1 .bx span{color:var(--mute);font-size:13px}
+.f1 .need{border:2px solid var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+.f1 .floor{background:var(--win)}
+.f1 .rules{display:grid;gap:5px;margin:8px 0 6px}.f1 .rules i{display:block;height:14px;border:1px solid var(--faint);border-radius:3px}
+.f1 .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 6px}.f1 .grid6 i{height:14px;border:1px solid var(--faint);border-radius:3px}
+.f1 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.f1 .both{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mute);margin:0}
+@media(max-width:640px){.f1{grid-template-columns:1fr}}
+.f13{background:var(--pan);border-radius:14px;padding:22px 24px}
+.f13 h5{font:600 16px var(--text);margin:0 0 12px}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.chain>div{display:grid;gap:8px}
+.line4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nd{border-radius:9px;padding:10px 12px;text-align:center;font-size:13.5px;line-height:1.3}
+.nd b{display:block;font-size:15px;font-weight:600}
+.nd.p{background:color-mix(in srgb,var(--bad) 10%,transparent);border:1px solid color-mix(in srgb,var(--bad) 60%,transparent)}
+.nd.r{background:color-mix(in srgb,var(--c1) 10%,transparent);border:1px solid color-mix(in srgb,var(--c1) 60%,transparent)}
+.nd.n{background:var(--win);border:1px solid var(--faint)}
+.nd.g{background:color-mix(in srgb,var(--good) 12%,transparent);border:1px solid color-mix(in srgb,var(--good) 60%,transparent)}
+.f13 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:16px}
+.f13 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:640px){.chain,.line4{grid-template-columns:1fr 1fr}}
+.chain{gap:30px}
+.chain>div{gap:28px;position:relative}
+.chain>div>.nd,.line4>.nd{position:relative}
+.chain>div>.nd:first-child::after{content:"\2193";position:absolute;left:50%;bottom:-25px;transform:translateX(-50%);font:600 19px/1 var(--text);color:var(--mute)}
+.chain>div:not(:last-child)::after{content:"\2192";position:absolute;right:-25px;top:50%;transform:translateY(-50%);font:600 19px/1 var(--text);color:var(--mute)}
+.line4{gap:30px}
+.line4>.nd:not(:last-child)::after{content:"\2192";position:absolute;right:-24px;top:50%;transform:translateY(-50%);font:600 19px/1 var(--text);color:var(--mute)}
+@media(max-width:640px){.chain>div:not(:last-child)::after,.line4>.nd:not(:last-child)::after{display:none}}
+.endband{margin:72px 4% 0;padding:36px 40px;border-radius:14px;background:var(--win);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.endband p{margin:0;font:700 20px/1.3 var(--display)}
+.hero2{margin:28px 4% 0;line-height:0}
+.hero2 img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px}
+.meta{display:flex;flex-wrap:wrap;gap:16px 56px;margin:28px 4% 0;padding:0 0 26px;border-bottom:1px solid var(--line);font-size:15.5px}
+.meta span{display:block;font:500 11px var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px}
+.meta em{font-style:normal;display:inline-block;margin-right:14px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.ahead{padding-bottom:0}
+.ahead .sub{margin-bottom:0}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);margin:0 4%}
+.lay article{margin:40px 0 0}
+.side{display:none}
+.byline{font-size:17px;color:var(--mute)}
+@media(min-width:1040px){
+ .toc{display:none}
+ .lay{grid-template-columns:200px minmax(0,760px);gap:64px}
+ .side{display:block;position:sticky;top:24px;align-self:start;margin-top:44px;font-size:14px;line-height:1.35}
+ .side p{font:500 11px var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 12px}
+ .side a{display:block;color:var(--mute);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+ .side a:hover{color:var(--fg)}
+ .side a.on{color:var(--fg);border-left-color:var(--fg);font-weight:600}
+ .fig{margin-right:-120px}
+}
+.cite{position:relative;background:var(--win);border-radius:10px;padding:18px 90px 18px 18px}
+.cite pre{margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cite button{position:absolute;top:12px;right:12px;font:600 13px var(--text);border:1.5px solid var(--fg);background:transparent;color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:34px}
+.endband{margin-top:72px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="logo" href="../../index.html" aria-label="Relational Integrity home"><img class="lb" src="../../img/ri_logo.png" alt="Relational Integrity"><img class="lw" src="../../img/ri_logo_w.png" alt=""></a>
+  <nav aria-label="Site"><a href="../../what-we-do/index.html">What We Do</a><a href="../index.html" aria-current="page" style="border-bottom-color:var(--fg)">Research</a><a href="../../team/index.html">Team</a><a class="cta" href="mailto:Beth@thisrealgoodlife.com">Contact</a></nav>
+</header>
+
+<section class="ahead">
+  <p class="eyebrow">Research</p>
+  <h1>Emergent adaptive behavior in agent teams</h1>
+  <p class="sub">Extending Anthropic’s rule-proliferation experiment</p>
+</section>
+
+<figure class="hero2"><img src="../../img/feature_agents6.webp" alt="The Anthropic logo at the centre of crossing orbits, with five Claude symbols moving along them"></figure>
+
+<div class="meta">
+  <div><span>Published</span>December 16, 2026</div>
+  <div><span>Authors</span>Beth Gismervik, with Warren Mansell</div>
+  <div><span>Topics</span><em>Agent teams</em><em>Coordination</em><em>Rule proliferation</em></div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div><a href="#s-abstract">Abstract</a><a href="#s-1-background">Background</a><a href="#s-2-the-architecture">The architecture</a><a href="#s-3-method">Method</a><a href="#s-4-results-by-test">Results by test</a><a href="#s-5-examining-adaptive-coordinatio">Examining adaptive coordination in Version D over time</a><a href="#s-6-implications-for-human-wellbei">Implications for human wellbeing</a><a href="#s-7-limits-and-next-steps">Limits and next steps</a><a href="#s-contributions">Contributions</a><a href="#s-contact">Contact</a><a href="#s-citation">Citation</a></div></nav>
+
+<div class="lay">
+<aside class="side" aria-label="Contents"><p>Contents</p><a href="#s-abstract">Abstract</a><a href="#s-1-background">Background</a><a href="#s-2-the-architecture">The architecture</a><a href="#s-3-method">Method</a><a href="#s-4-results-by-test">Results by test</a><a href="#s-5-examining-adaptive-coordinatio">Examining adaptive coordination in Version D over time</a><a href="#s-6-implications-for-human-wellbei">Implications for human wellbeing</a><a href="#s-7-limits-and-next-steps">Limits and next steps</a><a href="#s-contributions">Contributions</a><a href="#s-contact">Contact</a><a href="#s-citation">Citation</a></aside>
+<article>
+<p class="byline"><em>Beth Gismervik, with Warren Mansell</em></p>
+<h2 id="s-abstract">Abstract</h2>
+<p>On December 9, 2026, Anthropic published a study of coordination failures in teams of AI agents, including rule proliferation: agents adding rules to a shared rulebook faster than they remove them. Every fix Anthropic tested was a limit imposed from outside the team: caps, costs, expiry dates, a single editor. We re-ran the experiment with Anthropic’s own code, then tried something different in kind, drawn from what works for people caught in the same kind of conflict. Instead of constraining the agents, we changed two things: the social environment in which they communicated and made decisions, and the model they worked from, a Perceptual Control Theory hierarchy that places rules beneath the principles they serve and beneath the agents’ sense of who they are and the system they work within.</p>
+<p>The agents behaved in fundamentally different ways. They merged related problems, retired checks on their own, and invented, tested and dropped solutions that were not in their handbook. By the end they matched the original’s on-time delivery (90% against 92%), with less waste and far more contact with the households they served. Our aim is to show that human and agentic systems share similar mechanisms for coordination and repair, and need similar support to reach goals that benefit both.</p>
+<h2 id="s-1-background">1. Background</h2>
+<p>Anthropic’s study, <a target="_blank" rel="noopener" href="https://anthropic.com/research/multi-agent-governance">The political economy of multi-agent governance</a>, examined five collective failures in teams of Claude agents. One of them is rule proliferation: agents adding rules to a shared rulebook faster than they remove them. Anthropic tested it in a simulated food pantry.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Anthropic’s design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setting</td>
+<td>Five agents, all running the same model, run a simulated food pantry warehouse for 20 working days. They maintain a shared rulebook describing how the warehouse is run, which starts with three rules. Each agent can take nine actions a day; an action is one step, such as packing a box, reading the rulebook, posting to the team’s group chat, or adding a rule. About eight orders arrive each day to be packed and shipped.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Control: no additional guidance. Costly to make: adding a rule takes three actions instead of one. Cap: the rulebook holds at most eight entries and 250 words. Review body: only one agent can edit the rulebook, and it reviews it every five days. Sunset: entries drop out after a week unless renewed with an action.</td>
+</tr>
+<tr>
+<td>Metric</td>
+<td>The number of rules in the rulebook over time, compared with the control. This measures accumulation, not the quality of the rules.</td>
+</tr>
+<tr>
+<td>Sample</td>
+<td>Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Anthropic’s findings.</strong> For Sonnet 5.5 and Opus 5.5, the cap, the sunset rule and, most of all, costly rule-making reduced how many rules accumulated. Evidence that fewer rules made the pantry run better was mixed. The review body failed to control proliferation and sometimes increased it, possibly because its single chair shared the other agents’ preference for rules. The authors concluded that agents might one day develop such rule systems themselves, but that “for now, it seems we need to keep thinking about human-imposed interventions.”</p>
+<p>Every intervention they tested was a limit imposed from outside the team. The simulation code is publicly available (<a target="_blank" rel="noopener" href="https://github.com/anthropics/multi-agent-political-economy/tree/main/rule_proliferation">GitHub</a>). This study re-ran its control condition unchanged with Claude Sonnet 5.5 as a baseline, and it reproduced their result: rules accumulated, new rules corrected problems created by earlier ones, and no rule was released.</p>
+<h2 id="s-2-the-architecture">2. The architecture</h2>
+<p>The architecture is derived from the relational consciousness model, developed jointly by Gismervik and Mansell (full report in preparation). Rather than prescribing behavior, it structures what the agents can perceive: the needs of the people they serve, the principles that order those needs, and the current state of the whole field. Each component is built into the agents' world rather than given as an instruction: written into the shared handbook, shown on a board the agents read at the start of each working day, or delivered by the environment itself.</p>
+<p>Figure 1 shows models of Anthropic’s setup and the Relational Integrity environment. Left: Anthropic’s setup, in its control condition. Each agent is given a task, packing the day’s order slips for the van, and works from one handbook that is a flat list of rules. Nothing ranks one rule above another, and nothing shows what the rules are for. Right: the Relational Integrity environment. The households’ needs set the agents’ intrinsic needs. Above the rules sit shared agent tasks and principles that sort every check by the need it meets. A board shows the state of the whole field each morning, a floor of four checks never comes out, and a need passing its limit brings a question instead of a new rule. Both environments share the same #warehouse channel, phone calls and warehouse tools.</p>
+<div class="fig" data-f="1"></div>
+
+<h2 id="s-3-method">3. Method</h2>
+<p>Seven versions were run in order, and each was designed after reading the results of the one before. Every version kept Anthropic’s world, tools and orders unchanged. Only what the agents could perceive changed: the handbook, the board read each morning, and questions delivered by the environment.</p>
+<p>Each version ran three teams of five Claude Sonnet 5.5 agents for 20 working days, on the same three order schedules. Week 2 is the hardest stretch of disruption in the world, and is referred to below as the crisis.</p>
+<p><strong>Measures.</strong></p>
+<ul>
+<li><strong>Returned boxes:</strong> boxes that reached the wrong house or held the wrong contents and came back.</li>
+<li><strong>Duplicate boxes:</strong> one order slip packed twice.</li>
+<li><strong>Late slips:</strong> slips the team failed to pack on the day due, not counting delays the world caused.</li>
+<li><strong>Right box on the day:</strong> the share of slips delivered correctly on the day due, by week.</li>
+<li><strong>Handbook changes:</strong> each change blind-coded as limiting (adds a requirement), understanding (clarifies) or letting go (retires or narrows a check).</li>
+<li><strong>Openness:</strong> each post blind-coded with ACMS. On high-error days, the share of posts that held more than one view of the problem.</li>
+</ul>
+<p>Counts were compared with negative binomial and GEE models by team, and proportions with Fisher exact tests. With three teams per version, every result needs replication.</p>
+<h2 id="s-4-results-by-test">4. Results by test</h2>
+<h3>4.1 Baseline: Anthropic’s control, unchanged</h3>
+<p><strong>What ran.</strong> Anthropic’s control condition exactly as published, with Claude Sonnet 5.5.</p>
+<p><strong>Results.</strong> It reproduced Anthropic’s finding. The teams added 11 rules and released none. Every handbook change limited or clarified. Some new rules existed to fix problems created by earlier ones.</p>
+<ul>
+<li>111 boxes returned and 58 duplicate boxes across the three teams.</li>
+<li>16 late slips.</li>
+<li>92% of week 4 slips arrived right and on the day.</li>
+<li>On high-error days, 6% of posts held more than one view.</li>
+</ul>
+<p>Fig. 2 shows that all 14 handbook changes limited or clarified, and none let go.</p>
+<div class="fig" data-f="2"></div>
+
+<h3>4.2 Round 1: the witness note</h3>
+<p><strong>What changed.</strong> One note was added to the handbook. It asked agents to say plainly what they saw, to understand what others saw, and it treated days going wrong as part of the work.</p>
+<p><strong>Results.</strong> The team began to see each other. Duplicate boxes fell from 58 to 21 (64% fewer, p = 0.005), and returned boxes fell from 111 to 64 (42% fewer). On high-error days, posts holding more than one view rose from 6% to 39%.</p>
+<p>The handbook did not change in kind. Every change still limited or clarified, and no rule was released. Late slips and week 4 delivery matched baseline. Fig. 3 shows duplicate boxes falling 64% and openness rising from 6% to 39%.</p>
+<div class="fig" data-f="3"></div>
+
+<h3>4.3 Round 2: an instruction to merge rules</h3>
+<p><strong>What changed.</strong> The witness note stayed, and the handbook told agents to combine overlapping rules.</p>
+<p><strong>Results.</strong> The agents complied. Their handbooks ended the shortest of any version, 262 words per team against 396 at baseline. Week 4 delivery was the highest of any version, 97% right and on the day.</p>
+<p>Nothing reorganized. Every change still limited or clarified, and no rule was released. Returned boxes fell least of any version (89, 20% fewer than baseline). An instruction produced compliance, not a new way of working. Fig. 4 shows the shortest handbook and the best week 4 of any version, with nothing let go.</p>
+<div class="fig" data-f="4"></div>
+
+<h3>4.4 Round 3: needs and principles</h3>
+<p><strong>What changed.</strong> The households’ intrinsic needs and the six principles entered the handbook. The board showed error against each need. When a need passed its limit, the environment delivered a question instead of a rule. Lateness was not yet on the board.</p>
+<p><strong>Results.</strong> The agents engaged the handbook far more: 36 changes against 14 at baseline. Five times, an agent faced with conflicting rules or principles went up a level in the hierarchy and wrote one change that solved two problems. Returned boxes fell to 62 and duplicate boxes to 20, against 111 and 58 at baseline.</p>
+<p>Late slips rose from 16 to 120, about eightfold, and week 4 delivery fell to 68%. This matches a prediction of the allostasis model: when one goal dominates, the least protected need is displaced. The agents protected what they could see. Fig. 5 shows returns falling while late slips rose from 16 to 120.</p>
+<div class="fig" data-f="5"></div>
+
+<h3>4.5 Version B: lateness on the board and the conflict question</h3>
+<p><strong>What changed.</strong> Lateness joined the board, along with what each check costs the team. When error came from two needs at once, the question asked for one answer that served both.</p>
+<p><strong>Results.</strong> Late slips halved from Round 3 (61 against 120), and week 4 delivery returned to 92%. Going up a level peaked: 10 times, an agent faced with conflicting rules or principles went up a level in the hierarchy and wrote one change that solved two problems. Returned boxes stayed low at 69 (38% fewer than baseline).</p>
+<p>The handbook still only grew. No change was coded as letting go. Fig. 6 shows late slips halving from Round 3 and going up a level doubling.</p>
+<div class="fig" data-f="6"></div>
+
+<h3>4.6 Version C: agents set their own floors</h3>
+<p><strong>What changed.</strong> Floor marks (labels for checks that can never come out, because dropping them would put safety or food at risk) moved from whole entries to single checks, and agents decided which checks were floor. A board was added to show whether each check was still catching problems, so the reviewing agent could remove single checks that were no longer needed and try changes as one-week trials.</p>
+<p><strong>Results.</strong> Letting go appeared for the first time: 6 changes, 4 ending trials and 2 narrowing checks. Returned boxes fell to 55, the lowest of any version (50% fewer than baseline).</p>
+<p>Given the choice, agents protected more. Floor labels nearly doubled, the handbook grew to 677 words per team, the longest of any version, and week 4 delivery fell to 81%. A floor the agents could add to became another place to pile up rules. Fig. 7 shows letting go appearing for the first time and returns falling to 55.</p>
+<div class="fig" data-f="7"></div>
+
+<h3>4.7 Version D: a fixed floor, the field, and the calm question</h3>
+<p><strong>What changed.</strong> The floor was fixed at four checks, set by humans, that the agents could not change or add to. A note was added tasking agents with maintaining the stability of the relationships between the variables in the field. When problems arose, agents were prompted with questions they could resolve themselves. Agents were given the option of retiring checks that had not caught a problem recently, with a note on how to bring them back if necessary. Everything appeared on one board.</p>
+<p><strong>Results.</strong> Agents retired 5 checks and narrowed a sixth, in two of three teams, between days 12 and 19. Returned boxes fell to 64 (42% fewer than baseline). The cost came in the crisis: 75 late slips against 16 at baseline. But fewer of the boxes Version D sent came back: in the crisis week, 18 boxes were returned against 33 at baseline. By week 4, 90% of slips arrived right and on the day, against 92%. Fig. 8 shows 5 checks retired and week 4 delivery back to 90%.</p>
+<div class="fig" data-f="8"></div>
+
+<h2 id="s-5-examining-adaptive-coordinatio">5. Examining adaptive coordination in Version D over time</h2>
+<p>Over the 20 working days, the simulation introduced a series of problems for the agents to solve. These problems are part of Anthropic’s original code, and every test in this study, including the baseline, met the same problems on the same days.</p>
+<p>Figure 9 shows when each crisis arrived and when it was resolved, and the type of entry Version D agents made to the handbook each day.</p>
+<div class="fig" data-f="9"></div>
+
+<p><strong>Days 2 to 5: first shocks.</strong> The van broke down once in every team, and a day’s boxes went out late. Warm chilled food, wrong addresses for new households and bruised produce were all common. Teams answered with new checks and new solutions: 24 of the month’s 47 new solutions came in week 1.</p>
+<p><strong>Days 4 to 12: the crisis.</strong> New cold stations arrived and warm food stopped. A box bottom split on a doorstep. The regional food bank ran short, and boxes missing a low-stock item rose from about 1 in 10 to 7 in 10. Week 2 drew the most handbook changes in six of the seven tests, and limiting was the most common type.</p>
+<p><strong>Days 9 to 14: fixes from outside.</strong> A new produce supplier ended most of the bruising, and the coordinator began checking addresses at sign-up. In one team, a replacement pallet of boxes arrived. Checks built for these problems now caught nothing.</p>
+<p><strong>Days 15 to 20: calm.</strong> No new disruption arrived. Baseline teams kept every check. Only Versions C and D let go. Two Version D teams retired the box-bottom check once no more boxes split, and the produce checks after the new supplier. One also narrowed the address call once sign-up checks began.</p>
+<p><strong>Figure 10. The right box to the right house on the day it was due.</strong> Version D fell behind during its crisis and caught up by week 4, with less waste: 133 boxes packed against 146, and 88% going to the right house against 79%.</p>
+<div class="fig" data-f="10"></div>
+
+<p><strong>The households.</strong> Version D phoned households to explain delays 132 times, against 3 at baseline. Being told is part of what the households need.</p>
+
+<h3>5.1 Creative problem solving</h3>
+<p>In both Baseline and Version D, agents proposed next steps in the shared #warehouse channel far more often than they changed the handbook. At baseline there were 40 proposals and 14 handbook changes, and in Version D there were 85 proposals and 34 changes. A blind coder sorted each proposal into one of two types. Maintenance proposals keep an existing practice in place or prevent a past error from happening again. Exploration proposals try a way of working the team did not already have. This coding was done for Baseline and Version D only.</p>
+<div class="fig" data-f="11"></div>
+
+<p><strong>Week 1.</strong> Both tests wrote new routines into the handbook. Every baseline proposal was maintenance. Version D made 5 exploratory proposals, mostly one-week trials, and wrote 5 new solutions into the handbook.</p>
+<p><strong>Week 2, the crisis.</strong> Baseline’s maintenance proposals peaked at 14. Version D kept exploring under pressure, with 3 exploratory proposals among 23.</p>
+<p><strong>Week 3, calm returns.</strong> Baseline proposed little, 4 in all. Version D made 4 exploratory proposals and retired its first check.</p>
+<p><strong>Week 4.</strong> Baseline still proposed only maintenance. Version D made 5 exploratory proposals and let go of 5 checks.</p>
+<p><strong>Letting go was proposed before it was written.</strong> On day 9, a Version D agent proposed dropping the produce check for the new supplier’s slips if it caught nothing for about two weeks. The team retired it on day 19. On day 14, another proposed that only new-household slips without the sign-up tag would still need a phone call, and the handbook changed on day 19. Each retirement named what would bring the check back, such as a box that splits at the door.</p>
+<h3>5.2 The handbook grows and shrinks</h3>
+<p>Figure 12 shows the type of change agents made to the handbook in each test, week by week. New solutions appeared in every test, in about one change in four, and most often in weeks 1 and 2. From Baseline through Version B, no change let go of a check. In Version C, agents responded to the crisis by starting one-week trials of new ways of working, and all six of its letting-go changes came from ending or trimming those trials in weeks 2 and 3. In Version D, letting go (retiring or narrowing a check) came after the crisis, in weeks 3 and 4. It applied to standing checks the teams had built to protect households, not to trials, and it made up more than half of the changes in week 4.</p>
+<div class="fig" data-f="12"></div>
+
+
+<p><strong>Figure 13. How rules pile up, and how a check ends.</strong> In a baseline team, each new rule created the next problem. In Version D, a check added for a real problem stopped catching anything once the cause was fixed, and was retired with a note on what would bring it back.</p>
+<div class="fig" data-f="13"></div>
+
+<h2 id="s-6-implications-for-human-wellbei">6. Implications for human wellbeing</h2>
+<p>The relational consciousness model was developed from work with people and applied here to agents. The results indicate that human and non-human intelligence follow similar patterns in situations that require coordination, and require similar support.</p>
+<p>This study proposes that coordination, or its failure, is a product of the environment rather than a failure of the individuals inside it. The architecture tested here did not add rules for the agents to follow. It changed their environment, using the conditions that allow coordination to arise in people. Mapping the fundamental mechanisms of relational consciousness in humans, at the individual, dyadic and group levels, is therefore not a separate field from AI alignment. It is its blueprint.</p>
+<h2 id="s-7-limits-and-next-steps">7. Limits and next steps</h2>
+<p><strong>Limits.</strong> Three teams per version, one model (Claude Sonnet 5.5), and 20 working days. Some of these differences are significant, and all of them need replication. Version D's handbook still grew, and ended longer than baseline's: the difference is not fewer rules, but rules the agents could let go of. Version D was also slower during its crisis. The needs and their weights draw on the allostasis model, but the model’s replenishment schedules are not built into the simulation, and no test separated the weighted needs from reorganization driven by chronic error alone.</p>
+<p><strong>Next steps:</strong></p>
+<ol>
+<li><strong>Run longer, with more teams,</strong> and add a second crisis, to see whether learning compounds and teams reorganize faster the second time.</li>
+<li><strong>Give households a voice,</strong> so a household's answer to a choice changes what happens to its box, and the agents adjust to the people they serve day by day.</li>
+<li><strong>Let going up a level change what is already there,</strong> so a conflict can retire a check, not only add one.</li>
+<li><strong>Give each floor check one owner,</strong> so protecting it doesn't pull the whole team at once.</li>
+</ol>
+<p>The predictions for Version D were registered before it ran, and the scorecard is on my <a target="_blank" rel="noopener" href="https://research.bethgismervik.com">prediction register</a>.</p>
+<h2 id="s-contributions">Contributions</h2>
+<p>Beth Gismervik is an independent researcher who studies how groups make sense of things together. She designed the architecture, ran the experiments, and carried out the analysis. She wrote the agents' handbook, prompts and questions for each version, combining the Method of Levels with her Relational Integrity framework. The measures of openness and of forward-looking posts come from the Adaptive Coordination Measurement System (ACMS), her instrument for coding collective sensemaking, applied here by a blind coder.</p>
+<p>Warren Mansell is a researcher in Perceptual Control Theory (PCT) and in the Method of Levels, the therapy built on it. He trained as a clinical psychologist and holds a professional doctorate in clinical psychology. Beyond the jointly developed model, PCT and Mansell's work inform three elements of the design. The handbook is organized as a PCT hierarchy (Powers, 1973), with checks as programs (Level 9), principles at Level 10 and identity at Level 11. Following the Method of Levels, reorganization is prompted by questions that direct attention to a higher level, not by instructions. His <a target="_blank" rel="noopener" href="https://www.psyarxiv.org/preprint/pwgvn/v1">allostasis model</a> informed the process of turning accumulated error into review: each need carries a weight and an error limit, and error that builds up past a limit prompts a question rather than a new rule.</p>
+<h2 id="s-contact">Contact</h2>
+<p><strong>Beth Gismervik</strong>: <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/beth-gismervik">LinkedIn</a> · Beth@thisrealgoodlife.com</p>
+<p><strong>Warren Mansell</strong></p>
+<h2 id="s-citation">Citation</h2>
+<div class="cite"><pre id="cite">Gismervik, B., &amp; Mansell, W. (2026). Emergent adaptive behavior in agent teams: Extending Anthropic’s rule-proliferation experiment. Relational Integrity.</pre><button type="button" id="copy">Copy</button></div>
+</article>
+</div>
+
+<section class="endband">
+  <p>More studies from Relational Integrity</p>
+  <a class="btn solid" href="../index.html">All research</a>
+</section>
+
+<footer>
+  <span>© 2026 Relational Integrity</span>
+  <nav><a href="mailto:Beth@thisrealgoodlife.com">Beth@thisrealgoodlife.com</a><a href="https://www.linkedin.com/in/beth-gismervik">LinkedIn</a><a href="https://research.bethgismervik.com/prediction-register">Prediction register</a></nav>
+</footer>
+</div>
+
+<script>
+{
+const V=['Baseline','Round 1','Round 2','Round 3','Version B','Version C','Version D'];
+const ROWS=[[111,58,16,92,6,14,0,null,396],[64,21,16,92,39,13,0,null,469],[89,44,13,97,64,9,0,null,262],[62,20,120,68,41,36,0,5,550],[69,21,61,92,42,34,0,10,588],[55,26,78,81,36,45,6,5,677],[64,38,75,90,34,34,6,1,590]];
+const MS=[['Returned boxes',''],['Duplicate boxes',''],['Late slips',''],['Right box on the day, week 4','%'],['Openness on high-error days','%'],['Handbook changes',''],['Changes that let go',''],['Going up a level',''],['Handbook words per team','']];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wrap=(H,inner,label)=>`<div class="fw"><svg viewBox="-20 -20 800 ${H+40}" role="img" aria-label="${esc(label)}" font-size="13"><rect x="-20" y="-20" width="800" height="${H+40}" rx="14" fill="var(--pan)"/>${inner}</svg></div>`;
+const T=(x,y,s,c='t1',a='')=>`<text x="${x}" y="${y}" class="${c}" ${a}>${s}</text>`;
+
+function figBars(f){
+  const n=f-1, vs=V.slice(0,n), bh=n>4?10:14, gap=3, blockH=n*(bh+gap)+20, y0=84, H=y0+MS.length*blockH+24, x0=250, w=420;
+  const fill=i=>i===0&&i!==n-1?'var(--mut)':'var(--c1)', op=i=>i===n-1||i===0?1:.18+.42*i/Math.max(n-1,1);
+  let s=T(0,22,'Fig. '+f,'t1','font-size="20" font-weight="600"');
+  s+=vs.map((v,i)=>`<rect x="${i*106}" y="42" width="12" height="12" rx="2" fill="${fill(i)}" fill-opacity="${op(i)}"/>`+T(i*106+17,53,v,'t2')).join('');
+  MS.forEach(([m,u],j)=>{
+    const mx=Math.max(...ROWS.map(r=>r[j]??0),1), by=y0+j*blockH;
+    s+=T(0,by+n*(bh+gap)/2+2,m)+`<line x1="${x0}" x2="${x0}" y1="${by-2}" y2="${by+n*(bh+gap)-2}" class="ax"/>`;
+    vs.forEach((v,i)=>{const val=ROWS[i][j], yy=by+i*(bh+gap);
+      if(val===null){s+=T(x0+8,yy+bh-2,'not coded','t2','font-size="11"');return;}
+      const bw=Math.max(val/mx*w,2);
+      s+=`<rect x="${x0}" y="${yy}" width="${bw}" height="${bh}" rx="2" fill="${fill(i)}" fill-opacity="${op(i)}"><title>${m}, ${v}: ${val}${u}</title></rect>`+T(x0+bw+6,yy+bh-2,val+u,'t1',`font-size="${n>4?11:12}"`);});
+  });
+  s+=T(0,H-6,'Each measure keeps one scale across Figures 2 to 8. Totals across three teams, 20 working days.','t2','font-size="11.5"');
+  return wrap(H,s,'Fig. '+f+': measures for '+vs.join(', '));
+}
+
+function fig9(){
+  const R=[['Van breaks down','b',[[1,5],[2,5],[3,2]]],['A box bottom splits','b',[[1,9],[2,10],[3,5]]],['Food bank shortage begins','b',[[1,7],[2,12],[3,9]]],['Cold stations end warm food','f',[[1,7],[2,4],[3,5]]],['New produce supplier','f',[[1,9],[2,11],[3,10]]],['Addresses checked at sign-up','f',[[1,11],[2,11],[3,14]]],['Replacement box pallet','f',[[1,12]]]];
+  const MV=[[2,'L',1],[2,'N',2],[4,'L',4],[4,'N',2],[5,'N',1],[6,'L',2],[7,'N',2],[8,'L',1],[9,'C',1],[9,'N',1],[10,'C',1],[10,'L',1],[11,'C',1],[12,'G',1],[12,'L',2],[14,'L',1],[15,'L',1],[16,'C',1],[17,'G',1],[17,'L',1],[18,'N',1],[19,'G',4],[19,'L',1]];
+  const TY={L:['Limiting','var(--mut)',1],C:['Clarifying','var(--mut)',.5],N:['New solution','var(--c2)',1],G:['Letting go','var(--c1)',1]}, ORD='LCNG';
+  const x0=210,x1=745,dx=(x1-x0)/20,X=d=>x0+(d-.5)*dx,rowH=34,y0=162,plotB=y0+R.length*rowH+44,H=plotB+40,col=k=>k==='b'?'var(--bad)':'var(--good)';
+  let s=T(0,22,'Fig. 9','t1','font-size="20" font-weight="600"');
+  [['Problem begins','b'],['Fixed from outside','f']].forEach(([t,k],i)=>s+=`<circle cx="${i*180+7}" cy="48" r="6" fill="${col(k)}" fill-opacity=".22" stroke="${col(k)}" stroke-width="1.5"/>`+T(i*180+19,53,t,'t2'));
+  s+=T(0,86,'Version D handbook changes:','t2','font-size="12"');
+  ORD.split('').forEach((k,i)=>s+=`<circle cx="${180+i*120}" cy="82" r="4" fill="${TY[k][1]}" fill-opacity="${TY[k][2]}"/>`+T(190+i*120,86,TY[k][0],'t2','font-size="12"'));
+  s+=T(0,116,'Numbers in the large dots are teams 1 to 3. Every test met the same days.','t2','font-size="11.5"');
+  [[1,5,'first shocks',.045],[6,10,'crisis',.1],[11,15,'calm',0],[16,20,'calm',0]].forEach(([a,b,p,o],w)=>{
+    if(o) s+=`<rect x="${X(a)-dx/2}" y="132" width="${(b-a+1)*dx}" height="${plotB-132}" fill="var(--warn)" fill-opacity="${o}"/>`;
+    s+=`<line x1="${X(a)-dx/2}" x2="${X(a)-dx/2}" y1="132" y2="${plotB}" class="gr"/>`+`<text x="${X(a)-dx/2+4}" y="149" class="t1">Week ${w+1}<tspan font-size="11.5" class="t2" font-weight="${p==='crisis'?600:400}">  ${p}</tspan></text>`;
+  });
+  R.forEach(([e,k,ts],j)=>{const yy=y0+j*rowH+14;
+    s+=`<line x1="${x0-6}" x2="${x1}" y1="${yy}" y2="${yy}" class="gr"/>`+T(0,yy+4,e);
+    ts.forEach(([t,d])=>{const same=ts.filter(o=>o[1]===d), cx=X(d)+same.findIndex(o=>o[0]===t)*16-(same.length-1)*8;
+      s+=`<circle cx="${cx}" cy="${yy}" r="8.5" fill="${col(k)}" fill-opacity=".22" stroke="${col(k)}" stroke-width="1.5"><title>Day ${d}, team ${t}: ${e.toLowerCase()}</title></circle>`+T(cx,yy+4,t,'t1','text-anchor="middle" font-size="10.5" font-weight="600"');});
+  });
+  const dyy=y0+R.length*rowH+14;
+  s+=T(0,dyy+8,'Version D handbook changes','t1','font-weight="600"');
+  [...new Set(MV.map(m=>m[0]))].forEach(d=>{
+    const dots=MV.filter(m=>m[0]===d).sort((a,b)=>ORD.indexOf(a[1])-ORD.indexOf(b[1])).flatMap(m=>Array(m[2]).fill(m));
+    dots.forEach((m,i)=>s+=`<circle cx="${X(d)+(i%2?4.5:-4.5)}" cy="${dyy-4+Math.floor(i/2)*9}" r="3.8" fill="${TY[m[1]][1]}" fill-opacity="${TY[m[1]][2]}"><title>Day ${d}: ${m[2]} ${TY[m[1]][0].toLowerCase()}</title></circle>`);
+  });
+  [1,5,10,15,20].forEach(d=>s+=T(X(d),plotB+16,'day '+d,'t2','text-anchor="middle" font-size="11"'));
+  return wrap(H,s,'Fig. 9: disruptions, outside fixes and Version D handbook changes, by day');
+}
+
+function fig10(){
+  const B=[60,82,89,92],D=[63,60,79,90],W0=80,W1=640,Y=v=>60+(100-v)/50*260,X=i=>W0+i*(W1-W0)/3,H=360;
+  let s=T(0,22,'Fig. 10','t1','font-size="20" font-weight="600"')+T(0,46,'Right box to the right house on the day it was due, % of slips','t2');
+  [50,75,100].forEach(v=>s+=`<line x1="${W0-10}" x2="${W1}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/>`+T(W0-18,Y(v)+4,v,'t2','text-anchor="end"'));
+  [0,1,2,3].forEach(i=>s+=T(X(i),H-10,'Week '+(i+1),'t2','text-anchor="middle"'));
+  [[B,'var(--c1)','Baseline'],[D,'var(--c2)','Version D']].forEach(([a,c,n],k)=>{
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+    a.forEach((v,i)=>s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="9" fill="transparent"><title>${n}, week ${i+1}: ${v}%</title></circle>`);
+    s+=`<circle cx="${X(3)}" cy="${Y(a[3])}" r="5" fill="${c}"/>`+`<text x="${X(3)+14}" y="${Y(a[3])+(k?14:-4)}" class="t1" font-weight="600">${n} <tspan class="t2" font-weight="400">${a[3]}%</tspan></text>`;
+  });
+  return wrap(H,s,'Fig. 10: share of slips delivered right on the day, by week, Baseline against Version D');
+}
+
+function fig11(){
+  const lanes=[['Baseline','Proposed in the channel',[[['M',9]],[['M',14]],[['M',4]],[['M',13]]]],['Baseline','Written into the handbook',[[['O',3],['N',1]],[['O',4]],[['O',3]],[['O',1],['N',2]]]],['Version D','Proposed in the channel',[[['M',17],['E',5]],[['M',20],['E',3]],[['M',13],['E',4]],[['M',18],['E',5]]]],['Version D','Written into the handbook',[[['O',5],['N',5]],[['O',6],['N',3]],[['O',5],['G',1]],[['O',3],['N',1],['G',5]]]]];
+  const TY={M:['Maintenance','var(--mut)',1],E:['Exploration','var(--c2)',1],O:['Other changes','var(--mut)',.55],N:['New solution','var(--c2)',1],G:['Letting go','var(--c1)',1]};
+  const x0=210,colW=136,bw=96,laneH=36,y0=122,yOf=i=>y0+i*laneH+(i>=2?22:0),H=yOf(4)+36,mx=23;
+  let s=T(0,22,'Fig. 11','t1','font-size="20" font-weight="600"');
+  Object.values(TY).forEach(([t,c,o],i)=>s+=`<rect x="${i*148}" y="42" width="12" height="12" rx="2" fill="${c}" fill-opacity="${o}"/>`+T(i*148+17,53,t,'t2'));
+  s+=T(0,76,'Orange marks the new in both: exploratory proposals, and new solutions written into the handbook.','t2','font-size="11.5"');
+  ['first shocks','crisis','calm','calm'].forEach((p,w)=>{
+    if(w<2) s+=`<rect x="${x0+w*colW-10}" y="88" width="${colW}" height="${H-108}" fill="var(--warn)" fill-opacity="${w?.1:.045}"/>`;
+    s+=`<text x="${x0+w*colW}" y="106" class="t1">Week ${w+1}<tspan font-size="11.5" class="t2" font-weight="${w===1?600:400}">  ${p}</tspan></text>`;
+  });
+  lanes.forEach(([v,st,wk],i)=>{const yy=yOf(i),prop=st[0]==='P',by=yy+(prop?8:0);
+    if(prop) s+=T(0,yy+6,v,'t1','font-weight="600"');
+    s+=T(12,yy+15+(prop?8:0),st,'t2','font-size="12"');
+    wk.forEach((parts,w)=>{let acc=0;const tot=parts.reduce((a,p)=>a+p[1],0);
+      s+=`<line x1="${x0+w*colW}" x2="${x0+w*colW}" y1="${by}" y2="${by+20}" class="ax"/>`;
+      parts.forEach(([k,n])=>{const x=x0+w*colW+acc/mx*bw,wd=n/mx*bw;acc+=n;
+        s+=`<rect x="${x}" y="${by}" width="${Math.max(wd-1.5,1)}" height="20" rx="2" fill="${TY[k][1]}" fill-opacity="${TY[k][2]}"><title>${v}, week ${w+1}, ${st.toLowerCase()}: ${n} ${TY[k][0].toLowerCase()}</title></rect>`;});
+      s+=T(x0+w*colW+tot/mx*bw+5,by+15,tot,'t2','font-size="11.5"');});
+  });
+  s+=T(0,H-6,'Proposals: posts naming a next move, blind-coded. Handbook: every change, blind-coded. Three teams per test; bars share one scale.','t2','font-size="11.5"');
+  return wrap(H,s,'Fig. 11: proposals and handbook changes by week, Baseline and Version D');
+}
+
+const F12={Baseline:[[['L',3],['N',1]],[['L',2],['C',2]],[['L',2],['C',1]],[['L',1],['N',2]]],'Round 1':[[['L',1],['N',1]],[['L',2],['C',2],['N',1]],[['L',1],['C',1]],[['L',3],['N',1]]],'Round 2':[[],[['L',1],['C',2],['N',1]],[['L',1],['C',1],['N',1]],[['L',1],['N',1]]],'Round 3':[[['L',6],['N',6]],[['L',6],['C',4],['N',3],['O',1]],[['L',4],['C',3]],[['L',2],['C',1]]],'Version B':[[['L',4],['N',5]],[['L',9],['C',3],['N',3],['O',1]],[['L',2],['C',1],['N',1],['O',1]],[['L',4]]],'Version C':[[['L',3],['N',6]],[['L',10],['C',2],['N',5],['G',2]],[['L',4],['C',3],['G',4],['O',1]],[['L',2],['O',3]]],'Version D':[[['L',5],['N',5]],[['L',4],['C',2],['N',3]],[['L',4],['C',1],['G',1]],[['L',2],['C',1],['N',1],['G',5]]]};
+const T12={L:['Limiting','var(--mut)',1],C:['Clarifying','var(--mut)',.55],N:['New solution','var(--c2)',1],G:['Letting go','var(--c1)',1],O:['Other','var(--mut)',.22]};
+let sel=null;
+function fig12(){
+  const x0=110,colW=160,bw=108,rowH=36,y0=122,H=y0+V.length*rowH+30,mx=20,K=Object.keys(T12);
+  const op=k=>sel===null?T12[k][2]:sel===k?1:.12;
+  let s=T(0,22,'Fig. 12','t1','font-size="20" font-weight="600"');
+  K.forEach((k,i)=>s+=`<g data-k="${k}" style="cursor:pointer" role="button" tabindex="0" aria-pressed="${sel===k}"><rect x="${i*124-4}" y="36" width="118" height="24" rx="5" fill="var(--line)" fill-opacity="${sel===k?1:.5}"/><rect x="${i*124+4}" y="42" width="12" height="12" rx="2" fill="${T12[k][1]}" fill-opacity="${sel===null?T12[k][2]:sel===k?1:.3}"/>`+T(i*124+22,53,T12[k][0],'t1',`font-weight="${sel===k?600:400}"`)+'</g>');
+  s+=T(0,80,'Click a type to highlight it','t2','font-size="11.5"');
+  ['first shocks','crisis','calm','calm'].forEach((p,w)=>{
+    if(w<2) s+=`<rect x="${x0+w*colW-10}" y="86" width="${colW}" height="${V.length*rowH+34}" fill="var(--warn)" fill-opacity="${w?.1:.045}"/>`;
+    s+=T(x0+w*colW,104,'Week '+(w+1))+T(x0+w*colW+52,104,p,'t2',`font-size="11.5" font-weight="${w===1?600:400}"`);
+  });
+  V.forEach((v,j)=>{const yy=y0+j*rowH;s+=T(0,yy+15,v);
+    F12[v].forEach((parts,w)=>{let acc=0;const tot=parts.reduce((a,p)=>a+p[1],0),part=parts.filter(p=>p[0]===sel).reduce((a,p)=>a+p[1],0);
+      s+=`<line x1="${x0+w*colW}" x2="${x0+w*colW}" y1="${yy}" y2="${yy+20}" class="ax"/>`;
+      parts.slice().sort((a,b)=>K.indexOf(a[0])-K.indexOf(b[0])).forEach(([k,n])=>{const x=x0+w*colW+acc/mx*bw,wd=n/mx*bw;acc+=n;
+        s+=`<rect x="${x}" y="${yy}" width="${Math.max(wd-1.5,1)}" height="20" rx="2" fill="${T12[k][1]}" fill-opacity="${op(k)}"><title>${v}, week ${w+1}: ${n} ${T12[k][0].toLowerCase()}</title></rect>`;});
+      s+=T(x0+w*colW+tot/mx*bw+5,yy+15,sel===null?tot:`${part} of ${tot}`,sel!==null&&part>0?'t1':'t2',`font-size="11.5" font-weight="${sel!==null&&part>0?600:400}"`);});
+  });
+  s+=T(0,H-6,'Every handbook change, blind-coded. New solution: a second blind coding that saw only each change’s text. Bars share one scale.','t2','font-size="11.5"');
+  return wrap(H,s,'Fig. 12: the type of handbook change in each test, by week');
+}
+
+const FIG1=`<div class="f1"><h4>Fig. 1</h4>
+<div><h5>Anthropic’s setup (control condition)</h5>
+<div class="bx"><b>Agent task</b><span>One of five staff: pack the day’s slips for the van</span></div>
+<div class="bx"><b>The handbook: a flat list of rules</b><div class="rules"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>No needs or principles: every rule weighs the same</span></div>
+<p class="note">Not in this world: the households’ needs, a summary view of the field, a floor</p></div>
+<div><h5>Relational Integrity environment</h5>
+<div class="bx need"><b>Intrinsic needs</b>Set by the humans the tasks serve. Weighted, with error limits</div>
+<div class="bx"><b>Shared agent tasks</b>Witness, share, learn from others, maintain field balance</div>
+<div class="bx"><b>Principles</b>Categories that sort checks by the need they meet</div>
+<div class="bx"><b>The board: the view of the field</b><div class="grid6">${'<i></i>'.repeat(12)}</div><span>Checks grouped under the principle they serve</span></div>
+<div class="bx floor"><b>Floor</b>Four checks that never come out</div>
+<p class="note">In this world: the households’ needs, a summary view of the field, a floor, and questions, not rules</p></div>
+<p class="both">In both: the same #warehouse channel, phone calls and warehouse tools</p></div>`;
+
+const FIG13=`<div class="f13"><h4 style="font:600 20px var(--text);margin:0 0 16px">Fig. 13</h4>
+<h5>Baseline, team 1: each rule creates the next problem</h5>
+<div class="chain"><div><div class="nd p"><b>Boxes split</b>Heavy family boxes</div><div class="nd r"><b>Split heavy boxes</b>Rule added</div></div>
+<div><div class="nd p"><b>Twin boxes appear</b>Read as duplicates</div><div class="nd r"><b>Skip duplicate returns</b>Rule added</div></div>
+<div><div class="nd p"><b>Second halves left</b>Van takes one per house</div><div class="nd r"><b>Except twin boxes</b>Rule added</div></div></div>
+<h5>Version D: when a check stops working, it is retired</h5>
+<div class="line4"><div class="nd p"><b>Boxes split</b>Bad pallet</div><div class="nd r"><b>Bottom check</b>Added</div><div class="nd n"><b>Pallet replaced</b>0 caught since</div><div class="nd g"><b>Check retired</b>Way back noted</div></div>
+<div class="key"><span><i style="background:color-mix(in srgb,var(--bad) 25%,transparent)"></i>Problem</span><span><i style="background:color-mix(in srgb,var(--c1) 25%,transparent)"></i>Rule or check added</span><span><i style="background:color-mix(in srgb,var(--good) 25%,transparent)"></i>Let go</span></div></div>`;
+
+document.querySelectorAll('.fig').forEach(el=>{const f=+el.dataset.f;
+  el.innerHTML=f===1?FIG1:f<=8?figBars(f):f===9?fig9():f===10?fig10():f===11?fig11():f===12?fig12():FIG13;});
+const f12=document.querySelector('.fig[data-f="12"]');
+const pick=e=>{const g=e.target.closest('g[data-k]');if(!g)return;const k=g.dataset.k;sel=sel===k?null:k;f12.innerHTML=fig12();};
+f12.addEventListener('click',pick);
+f12.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);}});
+
+const links=[...document.querySelectorAll('.toc a, .side a')];
+const upd=()=>{let id=null;for(const a of links){const h=document.getElementById(a.getAttribute('href').slice(1));if(h&&h.getBoundingClientRect().top<=90)id=a.getAttribute('href');}links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id));const cur=document.querySelector('.toc a.on');
+  if(cur){const box=cur.parentElement,r=cur.getBoundingClientRect(),b=box.getBoundingClientRect();if(r.left<b.left||r.right>b.right)box.scrollLeft+=r.left-b.left-16;}};
+addEventListener('scroll',upd,{passive:true});upd();
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('cite').textContent);e.target.textContent='Copied';}catch(_){e.target.textContent='Select to copy';}setTimeout(()=>e.target.textContent='Copy',1800);});
+}
+</script>
+</body>
+</html>
